@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Hackathon {
+  id       Int      @id @default(autoincrement())
+  name     String
+  platform String
+  date     DateTime
+  link     String
+}
+
+model Internship {
+  id       Int      @id @default(autoincrement())
+  title    String
+  company  String
+  startDate DateTime
+  endDate  DateTime
+  link     String
+}
+
+model Contest {
+  id       Int      @id @default(autoincrement())
+  name     String
+  platform String
+  date     DateTime
+  link     String
+}
+
+model Challenge {
+  id       Int      @id @default(autoincrement())
+  name     String
+  platform String
+  deadline DateTime
+  link     String
+}
